@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lagu <%= artistName %></title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .song-list { list-style: none; padding: 0; }
+        .song-item { 
+            padding: 15px; border-bottom: 1px solid #ddd; 
+            cursor: pointer; display: flex; justify-content: space-between; 
+        }
+        .song-item:hover { background: #f0f0f0; }
+        .player-footer { 
+            position: fixed; bottom: 0; left: 0; width: 100%; 
+            background: #222; color: white; padding: 20px; text-align: center; 
+        }
+        audio { width: 80%; margin-top: 10px; }
+        .back-btn { text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-btn">← Kembali ke Daftar Artis</a>
+    <h1>Lagu oleh: <%= artistName %></h1>
+
+    <div class="song-list">
+        <% songs.forEach(song => { %>
+            <div class="song-item" onclick="play('<%= encodeURI(song.path) %>', '<%= song.title %>')">
+                <span><%= song.title %></span>
+                <small>▶ Putar</small>
+            </div>
+        <% }) %>
+    </div>
+
+    <div class="player-footer">
+        <div id="playing-title">Pilih lagu untuk diputar</div>
+        <audio id="main-player" controls></audio>
+    </div>
+
+    <script>
+        function play(path, title) {
+            const audio = document.getElementById('main-player');
+            const info = document.getElementById('playing-title');
+            audio.src = path;
+            info.innerText = "Sedang Memutar: " + title;
+            audio.play();
+        }
+    </script>
+</body>
+</html>

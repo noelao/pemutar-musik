@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pilih Artis</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #f8f9fa; }
+        .artist-card { 
+            display: inline-block; width: 200px; padding: 30px; margin: 15px;
+            background: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-decoration: none; color: #333; font-weight: bold; transition: 0.3s;
+        }
+        .artist-card:hover { transform: translateY(-5px); background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Daftar Pembuat Lagu</h1>
+    <div class="container">
+        <% artists.forEach(artist => { %>
+            <a href="/artist/<%= encodeURIComponent(artist) %>" class="artist-card">
+                <div><%= artist %></div>
+            </a>
+        <% }) %>
+    </div>
+</body>
+</html>
